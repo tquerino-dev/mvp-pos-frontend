@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <title>FlashCards-MVP</title>
+</head>
+
+<body>
+     <!-- Cabeçalho de informações do sistema -->
+    <header>
+        <div class="title">
+            <h1>FlashCards-MVP</h1>
+        </div>
+    </header>
+
+    <!-- Menu de navegação -->
+    <nav class="navigation">
+        <button onclick="showListaCards()" class="navBtn active" id="btnLista">Lista de Cards</button>
+        <button onclick="showEstudo()" class="navBtn" id="btnEstudo">Estudar</button>
+    </nav>
+
+    <!-- Seção Lista de Cards -->
+    <section class="newItem" id="sectionLista">
+        <input type="text" id="newFront" placeholder="Frente do card (pergunta):">
+        <input type="text" id="newBack" placeholder="Verso do card (resposta):">
+        <button onclick="newCard()" class="addBtn">Adicionar Card</button>
+    </section>
+
+    <!-- Tabela com cards existentes -->
+    <section class="items" id="sectionListaCards">
+        <table id="myTable">
+            <tr>
+                <th>Frente (Pergunta)</th>
+                <th>Verso (Resposta)</th>
+                <th>Próxima Revisão</th>
+                <th>Respostas</th>
+                <th><img src="https://cdn-icons-png.flaticon.com/512/126/126468.png" width="15px" height="15px"></th>
+            </tr>
+        </table>
+    </section>
+
+    <!-- Seção de Estudo -->
+    <section class="estudo" id="sectionEstudo" style="display: none;">
+        <div class="estudoContainer">
+            <div id="estudoStatus" class="estudoStatus">
+                Carregando cards para estudo...
+            </div>
+
+            <div id="cardEstudo" class="cardEstudo" style="display: none;">
+                <div class="cardFront">
+                    <h3>Pergunta:</h3>
+                    <p id="cardFrontText"></p>
+                    <button onclick="mostrarResposta()" class="estudoBtn" id="btnMostrarResposta">Mostrar Resposta</button>
+                </div>
+
+                <div class="cardBack" id="cardBackSection" style="display: none;">
+                    <h3>Resposta:</h3>
+                    <p id="cardBackText"></p>
+
+                    <div class="respostaButtons">
+                        <button onclick="responderCard(false)" class="estudoBtn errei">Errei</button>
+                        <button onclick="responderCard(true)" class="estudoBtn acertei">Acertei</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="scripts.js"></script>
+</body>
+
+</html>
